@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KITFO - Login</title>
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="welcome-section">
+            <img src="Images/Kitfo_Logo.png" alt="KITFO Logo" class="logo-large">
+            <h1>KITFO</h1>
+            <p class="welcome-text">Your Kitchen Information Hub</p>
+            <div class="features">
+                <div class="feature">
+                    <span class="feature-icon">🍳</span>
+                    <span>Explore global cuisines</span>
+                </div>
+                <div class="feature">
+                    <span class="feature-icon">❤️</span>
+                    <span>Save favorite recipes</span>
+                </div>
+                <div class="feature">
+                    <span class="feature-icon">📝</span>
+                    <span>Create personal recipes</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="auth-card">
+                <div class="form-header">
+                    <h2>wilkam po :)</h2>
+                    <p>Sign in to your account</p>
+                </div>
+                
+                <form id="loginForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="username">Username or Email</label>
+                        <input type="text" id="username" name="username" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+                    
+                    <button type="submit" class="auth-btn">Sign In</button>
+                    
+                    <div class="auth-links">
+                        <a href="forgot-password.html" class="link">Forgot Password?</a>
+                        <span>Don't have an account? <a href="register.html" class="link">Sign up</a></span>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/auth.js"></script>
+</body>
+</html>

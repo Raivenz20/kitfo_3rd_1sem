@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KITFO - Register</title>
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="welcome-section">
+            <img src="Images/Kitfo_Logo.png" alt="KITFO Logo" class="logo-large">
+            <h1>KITFO</h1>
+            <p class="welcome-text">Join our kitchen community today!</p>
+            <div class="features">
+                <div class="feature">
+                    <span class="feature-icon">🍳</span>
+                    <span>Discover amazing recipes</span>
+                </div>
+                <div class="feature">
+                    <span class="feature-icon">❤️</span>
+                    <span>Save your favorites</span>
+                </div>
+                <div class="feature">
+                    <span class="feature-icon">📝</span>
+                    <span>Create personal recipes</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="auth-card">
+                <div class="form-header">
+                    <h2>Create Account</h2>
+                    <p>Join KITFO today</p>
+                </div>
+                
+                <form id="registerForm" class="auth-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="username">Username *</label>
+                            <input type="text" id="username" name="username" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="nickname">Display Name *</label>
+                        <input type="text" id="nickname" name="nickname" required>
+                        <small class="hint">Your public profile name</small>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="gender">Gender *</label>
+                            <select id="gender" name="gender" required>
+                                <option value="">Select</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group" id="specifiedGenderGroup" style="display: none;">
+                            <label for="specified_gender">Specify</label>
+                            <input type="text" id="specified_gender" name="specified_gender" placeholder="Your gender">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="password">Password *</label>
+                            <input type="password" id="password" name="password" required>
+                            <small class="hint">Min. 8 characters</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="confirm_password">Confirm *</label>
+                            <input type="password" id="confirm_password" name="confirm_password" required>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="auth-btn">Create Account</button>
+                    
+                    <div class="auth-links">
+                        <span>Already have an account? <a href="index.html" class="link">Login here</a></span>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/register.js"></script>
+</body>
+</html>

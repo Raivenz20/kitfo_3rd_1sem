@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KITFO - Recipe Dashboard</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="light-theme">
+    <header class="header">
+        <div class="header-left">
+            <img src="Images/Kitfo_Logo.png" alt="KITFO Logo" class="header-logo">
+            <span class="header-title">KITFO</span>
+        </div>
+        
+        <div class="header-center">
+            <div class="search-container">
+                <input type="text" class="search-input" id="searchInput" placeholder="Search recipes...">
+                <button class="search-btn" id="searchBtn">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+            
+            <button class="filter-toggle" id="filterToggle">
+                <i class="fas fa-filter"></i>
+                <span class="filter-text">Filters</span>
+            </button>
+            
+            <div class="filter-dropdown" id="filterDropdown">
+                <div class="filter-group">
+                    <label for="cuisineFilter">Cuisine</label>
+                    <select class="filter-select" id="cuisineFilter">
+                        <option value="">All Cuisines</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="typeFilter">Dish Type</label>
+                    <select class="filter-select" id="typeFilter">
+                        <option value="">All Types</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="timeFilter">Max Cooking Time</label>
+                    <select class="filter-select" id="timeFilter">
+                        <option value="">Any Time</option>
+                        <option value="15">15 minutes or less</option>
+                        <option value="30">30 minutes or less</option>
+                        <option value="60">1 hour or less</option>
+                        <option value="120">2 hours or less</option>
+                    </select>
+                </div>
+                
+                <div class="filter-actions">
+                    <button class="action-btn submit-btn" id="applyFilters">
+                        <i class="fas fa-check"></i> Apply
+                    </button>
+                    <button class="action-btn cancel-btn" id="clearFilters">
+                        <i class="fas fa-times"></i> Clear
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="header-right">
+            <div class="user-menu">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-user-circle"></i>
+                    <span class="user-text">Menu</span>
+                    <i class="fas fa-chevron-down dropdown-arrow"></i>
+                </button>
+                
+                <div class="dropdown-menu" id="dropdownMenu">
+                    <a href="#" class="dropdown-item" id="profileBtn">
+                        <i class="fas fa-user"></i>
+                        <span>Profile</span>
+                    </a>
+                    <a href="#" class="dropdown-item" id="settingsBtn">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                    <a href="#" class="dropdown-item" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-layout">
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-section="library">
+                    <i class="fas fa-book"></i>
+                    <span>Recipe Library</span>
+                </a>
+                
+                <a href="#" class="nav-item" data-section="favorites">
+                    <i class="fas fa-heart"></i>
+                    <span>My Favorites</span>
+                </a>
+                
+                <a href="#" class="nav-item" data-section="own-recipes">
+                    <i class="fas fa-utensils"></i>
+                    <span>My Recipes</span>
+                </a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <section class="content-section active" id="library">
+                <div class="section-header">
+                    <h2>Recipe Library</h2>
+                    <p>Discover amazing recipes from around the world</p>
+                </div>
+                <div class="food-grid" id="foodGrid">
+                </div>
+            </section>
+
+            <section class="content-section" id="favorites">
+                <div class="section-header">
+                    <h2>My Favorites</h2>
+                    <p>Your saved favorite recipes</p>
+                </div>
+                <div class="food-grid" id="favoritesGrid">
+                </div>
+            </section>
+
+            <section class="content-section" id="own-recipes">
+                <div class="section-header">
+                    <h2>My Recipes</h2>
+                    <p>Your personal recipe creations</p>
+                </div>
+                <div class="food-grid" id="ownRecipesGrid">
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <button class="add-recipe-btn" id="addRecipeBtn" title="Add New Recipe">
+        <i class="fas fa-plus"></i>
+    </button>
+
+    <div class="modal-overlay" id="addRecipeModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-plus-circle"></i> Add New Recipe</h3>
+                <button class="close-btn" id="closeModal" title="Close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <form id="addRecipeForm" class="modal-form" enctype="multipart/form-data">
+                <div class="form-section">
+                    <h4 class="form-section-title">Basic Information</h4>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="recipeTitle">
+                                <i class="fas fa-heading"></i> Recipe Title *
+                            </label>
+                            <input type="text" id="recipeTitle" name="title" required 
+                                   placeholder="Enter recipe title...">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="recipeImage">
+                            <i class="fas fa-image"></i> Recipe Image *
+                        </label>
+                        <input type="file" id="recipeImage" name="recipeImage" 
+                               accept="image/*" required>
+                        <small class="form-help">
+                            Upload a photo of your delicious recipe (JPEG, PNG, GIF - Max 5MB)
+                        </small>
+                        <div id="imagePreview" class="image-preview" style="display: none;">
+                            <img id="previewImage" src="" alt="Image preview">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="recipeVideo">
+                            <i class="fas fa-video"></i> Cooking Tutorial Video (Optional)
+                        </label>
+                        <input type="file" id="recipeVideo" name="recipeVideo" 
+                               accept="video/*">
+                        <small class="form-help">
+                            Upload a cooking tutorial video (MP4, MKV, AVI, MOV, WMV - Max 100MB)
+                        </small>
+                        <div id="videoPreview" class="video-preview" style="display: none;">
+                            <video id="previewVideo" controls style="max-width: 200px; max-height: 150px;">
+                                <source id="videoSource" src="" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="recipeDescription">
+                            <i class="fas fa-align-left"></i> Description *
+                        </label>
+                        <textarea id="recipeDescription" name="description" 
+                                  rows="3" required placeholder="Describe your recipe..."></textarea>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h4 class="form-section-title">Recipe Details</h4>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="recipeCuisine">
+                                <i class="fas fa-globe"></i> Cuisine *
+                            </label>
+                            <select id="recipeCuisine" name="cuisine_id" required>
+                                <option value="">Select Cuisine</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="recipeType">
+                                <i class="fas fa-utensil-spoon"></i> Dish Type *
+                            </label>
+                            <select id="recipeType" name="dish_type_id" required>
+                                <option value="">Select Type</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="cookingTime">
+                                <i class="fas fa-clock"></i> Cooking Time (mins) *
+                            </label>
+                            <input type="number" id="cookingTime" name="cooking_time" 
+                                   min="1" required placeholder="e.g., 30">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h4 class="form-section-title">
+                        <i class="fas fa-tools"></i> Utensils Needed
+                    </h4>
+                    
+                    <div class="form-group">
+                        <div class="dynamic-input-container">
+                            <div class="input-with-btn">
+                                <input type="text" class="dynamic-input" id="utensilInput" 
+                                       placeholder="Add utensil (e.g., mixing bowl, whisk)...">
+                                <button type="button" class="add-btn" id="addUtensilBtn">
+                                    <i class="fas fa-plus"></i> Add
+                                </button>
+                            </div>
+                            <div class="items-list" id="utensilsList"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h4 class="form-section-title">
+                        <i class="fas fa-carrot"></i> Ingredients & Recipes Used
+                    </h4>
+                    
+                    <div class="form-group">
+                        <div class="dynamic-input-container">
+                            <div class="input-with-btn">
+                                <input type="text" class="dynamic-input" id="ingredientInput" 
+                                       placeholder="Add ingredient (e.g., 2 cups flour, 1 chopped onion)...">
+                                <button type="button" class="add-btn" id="addIngredientBtn">
+                                    <i class="fas fa-plus"></i> Add
+                                </button>
+                            </div>
+                            <div class="items-list" id="ingredientsList"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h4 class="form-section-title">
+                        <i class="fas fa-list-ol"></i> Cooking Steps
+                    </h4>
+                    
+                    <div class="form-group">
+                        <div class="dynamic-input-container">
+                            <div class="input-with-btn">
+                                <textarea class="dynamic-input" id="stepInput" 
+                                          placeholder="Add step description..." rows="2"></textarea>
+                                <button type="button" class="add-btn" id="addStepBtn">
+                                    <i class="fas fa-plus"></i> Add
+                                </button>
+                            </div>
+                            <div class="items-list" id="stepsList"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="cancel-btn" id="cancelRecipe">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-save"></i> Add Recipe
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="viewRecipeModal">
+        <div class="modal-content large-modal recipe-modal">
+            <div class="modal-header">
+                <h3><i class="fas fa-eye"></i> Recipe Details</h3>
+                <button class="close-btn" id="closeViewModal" title="Close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="viewRecipeContent">
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="editRecipeModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-edit"></i> Edit Recipe</h3>
+                <button class="close-btn" id="closeEditModal" title="Close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <form id="editRecipeForm" class="modal-form" enctype="multipart/form-data">
+                <input type="hidden" id="editRecipeId" name="id">
+                <input type="hidden" id="editRecipeSource" name="source">
+                
+                <div class="form-section">
+                    <h4 class="form-section-title">Basic Information</h4>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editRecipeTitle">
+                                <i class="fas fa-heading"></i> Recipe Title *
+                            </label>
+                            <input type="text" id="editRecipeTitle" name="title" required 
+                                   placeholder="Enter recipe title...">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editRecipeImage">
+                            <i class="fas fa-image"></i> Recipe Image
+                        </label>
+                        <input type="file" id="editRecipeImage" name="recipeImage" 
+                               accept="image/*">
+                        <small class="form-help">
+                            Choose a new image to replace the current one (optional)
+                        </small>
+                        <div id="editImagePreview" class="image-preview">
+                            <img id="editPreviewImage" src="" alt="Current image">
+                        </div>
+                        <input type="hidden" id="currentImage" name="currentImage">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editRecipeVideo">
+                            <i class="fas fa-video"></i> Cooking Tutorial Video
+                        </label>
+                        <input type="file" id="editRecipeVideo" name="recipeVideo" 
+                               accept="video/*">
+                        <small class="form-help">
+                            Choose a new video to replace the current one (optional)
+                        </small>
+                        <div id="editVideoPreview" class="video-preview">
+                            <video id="editPreviewVideo" controls style="max-width: 200px; max-height: 150px;">
+                                <source id="editVideoSource" src="" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        <input type="hidden" id="currentVideo" name="currentVideo">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editRecipeDescription">
+                            <i class="fas fa-align-left"></i> Description *
+                        </label>
+                        <textarea id="editRecipeDescription" name="description" 
+                                  rows="3" required placeholder="Describe your recipe..."></textarea>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h4 class="form-section-title">Recipe Details</h4>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editRecipeCuisine">
+                                <i class="fas fa-globe"></i> Cuisine *
+                            </label>
+                            <select id="editRecipeCuisine" name="cuisine_id" required>
+                                <option value="">Select Cuisine</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="editRecipeType">
+                                <i class="fas fa-utensil-spoon"></i> Dish Type *
+                            </label>
+                            <select id="editRecipeType" name="dish_type_id" required>
+                                <option value="">Select Type</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="editCookingTime">
+                                <i class="fas fa-clock"></i> Cooking Time (mins) *
+                            </label>
+                            <input type="number" id="editCookingTime" name="cooking_time" 
+                                   min="1" required placeholder="e.g., 30">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h4 class="form-section-title">
+                        <i class="fas fa-tools"></i> Utensils Needed
+                    </h4>
+                    
+                    <div class="form-group">
+                        <div class="dynamic-input-container">
+                            <div class="input-with-btn">
+                                <input type="text" class="dynamic-input" id="editUtensilInput" 
+                                       placeholder="Add utensil (e.g., mixing bowl, whisk)...">
+                                <button type="button" class="add-btn" id="addEditUtensilBtn">
+                                    <i class="fas fa-plus"></i> Add
+                                </button>
+                            </div>
+                            <div class="items-list" id="editUtensilsList"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h4 class="form-section-title">
+                        <i class="fas fa-carrot"></i> Ingredients & Recipes Used
+                    </h4>
+                    
+                    <div class="form-group">
+                        <div class="dynamic-input-container">
+                            <div class="input-with-btn">
+                                <input type="text" class="dynamic-input" id="editIngredientInput" 
+                                       placeholder="Add ingredient (e.g., 2 cups flour, 1 chopped onion)...">
+                                <button type="button" class="add-btn" id="addEditIngredientBtn">
+                                    <i class="fas fa-plus"></i> Add
+                                </button>
+                            </div>
+                            <div class="items-list" id="editIngredientsList"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h4 class="form-section-title">
+                        <i class="fas fa-list-ol"></i> Cooking Steps
+                    </h4>
+                    
+                    <div class="form-group">
+                        <div class="dynamic-input-container">
+                            <div class="input-with-btn">
+                                <textarea class="dynamic-input" id="editStepInput" 
+                                          placeholder="Add step description..." rows="2"></textarea>
+                                <button type="button" class="add-btn" id="addEditStepBtn">
+                                    <i class="fas fa-plus"></i> Add
+                                </button>
+                            </div>
+                            <div class="items-list" id="editStepsList"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="cancel-btn" id="cancelEditRecipe">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-save"></i> Update Recipe
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="profileModal">
+        <div class="modal-content profile-modal">
+            <div class="modal-header">
+                <h3><i class="fas fa-user"></i> Profile</h3>
+                <button class="close-btn" id="closeProfileModal" title="Close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="profileContent">
+                <div class="profile-header">
+                    <div class="profile-avatar">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <div class="profile-info">
+                        <h2 id="profileUsername">Username</h2>
+                        <div class="profile-meta">
+                            <span id="profileNickname">Nickname</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon recipe-icon">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="recipeCount">0</div>
+                            <div class="stat-label" id="recipeLabel">Recipes</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon favorite-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="favoriteCount">0</div>
+                            <div class="stat-label">Favorites</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="settingsModal">
+        <div class="modal-content large-modal">
+            <div class="modal-header">
+                <h3><i class="fas fa-cog"></i> Settings</h3>
+                <button class="close-btn" id="closeSettingsModal" title="Close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="settings-container">
+                <div class="settings-sidebar">
+                    <button class="settings-nav-item active" data-tab="general">
+                        <i class="fas fa-sliders-h"></i>
+                        <span>General</span>
+                    </button>
+                    <button class="settings-nav-item" data-tab="profile">
+                        <i class="fas fa-user"></i>
+                        <span>Profile Info</span>
+                    </button>
+                    <button class="settings-nav-item" data-tab="data">
+                        <i class="fas fa-database"></i>
+                        <span>Data</span>
+                    </button>
+                </div>
+                
+                <div class="settings-content">
+                    <div class="settings-tab active" id="general-tab">
+                        <h4>Theme Preferences</h4>
+                        <div class="theme-options">
+                            <div class="theme-option">
+                                <input type="radio" id="light-theme" name="theme" value="light">
+                                <label for="light-theme">
+                                    <i class="fas fa-sun"></i>
+                                    <span>Light Mode</span>
+                                </label>
+                            </div>
+                            <div class="theme-option">
+                                <input type="radio" id="dark-theme" name="theme" value="dark">
+                                <label for="dark-theme">
+                                    <i class="fas fa-moon"></i>
+                                    <span>Dark Mode</span>
+                                </label>
+                            </div>
+                            <div class="theme-option">
+                                <input type="radio" id="auto-theme" name="theme" value="auto">
+                                <label for="auto-theme">
+                                    <i class="fas fa-adjust"></i>
+                                    <span>Auto (System)</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <h4>Notification Preferences</h4>
+                        <div class="notification-options">
+                            <div class="checkbox-option">
+                                <input type="checkbox" id="email-notifications" checked>
+                                <label for="email-notifications">Email notifications</label>
+                            </div>
+                            <div class="checkbox-option">
+                                <input type="checkbox" id="recipe-updates" checked>
+                                <label for="recipe-updates">Recipe updates</label>
+                            </div>
+                            <div class="checkbox-option">
+                                <input type="checkbox" id="favorite-alerts">
+                                <label for="favorite-alerts">Favorite alerts</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-tab" id="profile-tab">
+                        <form id="profileForm" class="settings-form">
+                            <div class="form-group">
+                                <label for="profileUsername">Username *</label>
+                                <input type="text" id="profileUsername" name="username" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="profileNickname">Nickname</label>
+                                <input type="text" id="profileNickname" name="nickname" placeholder="Optional">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="profileEmail">Email Address *</label>
+                                <input type="email" id="profileEmail" name="email" required>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="button" class="cancel-btn" id="cancelProfile">
+                                    <i class="fas fa-times"></i> Cancel
+                                </button>
+                                <button type="submit" class="submit-btn">
+                                    <i class="fas fa-save"></i> Save Changes
+                                </button>
+                            </div>
+                        </form>
+                        
+                        <div class="password-section">
+                            <h4>Change Password</h4>
+                            <form id="passwordForm" class="settings-form">
+                                <div class="form-group">
+                                    <label for="currentPassword">Current Password *</label>
+                                    <input type="password" id="currentPassword" name="current_password" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="newPassword">New Password *</label>
+                                    <input type="password" id="newPassword" name="new_password" minlength="6" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="confirmPassword">Confirm New Password *</label>
+                                    <input type="password" id="confirmPassword" name="confirm_password" minlength="6" required>
+                                </div>
+                                
+                                <div class="form-actions">
+                                    <button type="submit" class="submit-btn">
+                                        <i class="fas fa-key"></i> Change Password
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-tab" id="data-tab">
+                        <div class="data-header">
+                            <h4>Activity History</h4>
+                            <button class="action-btn danger-btn" id="clearHistory">
+                                <i class="fas fa-trash"></i> Clear All History
+                            </button>
+                        </div>
+                        
+                        <div class="activity-list" id="activityList">
+                            <div class="loading">
+                                <div class="loading-spinner"></div>
+                                <p>Loading activity history...</p>
+                            </div>
+                        </div>
+                        
+                        <div class="data-export">
+                            <h4>Data Export</h4>
+                            <p>Export your recipes and data for backup or transfer.</p>
+                            <button class="action-btn" id="exportData">
+                                <i class="fas fa-download"></i> Export My Data
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
